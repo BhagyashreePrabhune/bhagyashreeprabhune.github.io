@@ -1,3 +1,494 @@
-<html>
-<h1>Welcome to my page!</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bhagyashree Prabhune | Computational Scientist, Oak Ridge National Laboratory</title>
+<meta name="description" content="Bhagyashree Prabhune is a computational scientist at Oak Ridge National Laboratory working on finite element methods, manufacturing process simulation, and scientific machine learning.">
+<meta name="author" content="Bhagyashree Prabhune">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bhagyashreeprabhune.github.io/">
+<meta property="og:title" content="Bhagyashree Prabhune | Computational Scientist">
+<meta property="og:description" content="Finite element methods, manufacturing process simulation, and scientific machine learning.">
+<meta property="og:image" content="https://bhagyashreeprabhune.github.io/profile.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%230e5266'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='3.5' stroke-linejoin='round'%3E%3Cpath d='M12 12h40v40H12zM32 12l-8 15 28 5M12 32l12-5 8 25'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f8faf9; --surface:#ffffff; --text:#16252b; --muted:#55666d; --rule:#d9e2e2;
+  --accent:#0e5266; --accent-soft:#e6f0f1; --mesh:#8fb3ba; --mesh-fill:#edf4f4;
+  --heat:#b8501c; --heat-soft:#fbeadf; --heat-mid:#e58a4a; --glow:#f7c768;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Source Sans 3","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0f181b; --surface:#162226; --text:#e5eced; --muted:#9db0b5; --rule:#2a3a3f;
+  --accent:#84c3d0; --accent-soft:#1a2d32; --mesh:#4f7781; --mesh-fill:#1a2b30;
+  --heat:#f0945c; --heat-soft:#3a261b; --heat-mid:#d97a3c; --glow:#f3c15e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.6 var(--sans);-webkit-text-size-adjust:100%}
+.wrap{max-width:58rem;margin:0 auto;padding:0 1.5rem}
+a{color:var(--accent);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 35%,transparent);text-underline-offset:.18em}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--heat);outline-offset:3px;border-radius:3px}
+.skip{position:absolute;left:-99rem}
+.skip:focus{left:1rem;top:1rem;z-index:20;background:var(--surface);padding:.5rem 1rem}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--rule)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+nav{display:flex;gap:1.4rem;overflow-x:auto;scrollbar-width:none;min-width:0}
+nav::-webkit-scrollbar{display:none}
+nav a{color:var(--muted);text-decoration:none;white-space:nowrap;padding:.85rem 0 .7rem;border-bottom:2px solid transparent;font-size:.98rem}
+nav a:hover{color:var(--accent)}
+nav a:focus-visible{outline-offset:-3px}
+nav a[aria-current]{color:var(--accent);border-color:var(--heat);font-weight:600}
+.theme{flex:none;width:2.5rem;height:2.5rem;border:1px solid var(--rule);border-radius:50%;background:var(--surface);color:var(--accent);cursor:pointer;display:grid;place-items:center}
+.theme:hover{border-color:var(--accent)}
+.theme svg{width:1.15rem;height:1.15rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.theme .moon,[data-theme="dark"] .theme .sun{display:none}
+[data-theme="dark"] .theme .moon{display:block}
+
+/* headings */
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.2;text-wrap:balance}
+h1{font-size:2.6rem;margin:0 0 .4rem;letter-spacing:-.012em}
+h2{font-size:1.75rem;margin:4rem 0 1.25rem;padding-bottom:.5rem;border-bottom:1px solid var(--rule)}
+h3{font-size:1.24rem;margin:0 0 .35rem}
+
+/* intro */
+.intro{display:grid;grid-template-columns:13.5rem 1fr;gap:3rem;padding-top:3.25rem;align-items:start}
+.portrait{width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--accent);box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--mesh);position:relative}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.portrait svg{width:100%;height:100%;display:block}
+.contact{list-style:none;margin:1.6rem 0 0;padding:0 0 0 1.6rem}
+.contact a{display:inline-flex;align-items:center;gap:.65rem;padding:.24rem 0;color:var(--text);text-decoration:none}
+.contact a:hover{color:var(--accent);text-decoration:underline}
+.contact svg{width:1.1rem;height:1.1rem;color:var(--accent);flex:none}
+.line{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.solid{fill:currentColor}
+.role{color:var(--muted);margin:0 0 1.2rem;line-height:1.45}
+.intro-text p{margin:0 0 1rem;max-width:38rem}
+.areas{margin:1.6rem 0 0;padding:1.1rem 1.3rem;background:var(--accent-soft);border-radius:10px}
+.areas dt{font-weight:700}
+.areas dd{margin:0 0 .75rem}
+.areas dd:last-child{margin:0}
+
+/* dated lists */
+.dated{list-style:none;margin:0;padding:0}
+.dated li{display:grid;grid-template-columns:6rem 1fr;gap:1.25rem;padding:.42rem 0}
+.dated.wide li{grid-template-columns:10.5rem 1fr;padding:.65rem 0}
+.dated time,.when{color:var(--muted);font-variant-numeric:tabular-nums}
+.sub{color:var(--muted);display:block}
+.roles{margin:.35rem 0 .3rem;padding:0 0 0 .9rem;border-left:2px solid var(--mesh);list-style:none}
+.dated .roles li{display:flex;justify-content:space-between;gap:1rem;padding:.1rem 0}
+.lead{color:var(--muted);margin:-.35rem 0 1.4rem}
+
+/* publications */
+.paper{display:grid;grid-template-columns:17rem 1fr;gap:1.75rem;padding:1.4rem;margin:0 0 1.25rem;background:var(--surface);border:1px solid var(--rule);border-radius:12px;align-items:start}
+.paper p{margin:0 0 .5rem}
+.paper p:last-child{margin:0}
+.paper h3 a{color:var(--text);text-decoration:none}
+.paper h3 a:hover{color:var(--accent);text-decoration:underline}
+.authors{color:var(--muted)}
+.authors b,.list b{color:var(--text)}
+.venue{font-style:italic;color:var(--accent)}
+.badge{display:inline-block;font-style:normal;font-weight:600;font-size:.9rem;line-height:1.3;color:var(--heat);background:var(--heat-soft);border-radius:4px;padding:.12rem .5rem;margin-left:.3rem}
+.fig{margin:0}
+.fig svg{width:100%;height:auto;display:block;border-radius:8px;background:var(--mesh-fill)}
+.fig figcaption{font-size:.92rem;line-height:1.4;color:var(--muted);margin-top:.55rem}
+.fig output{color:var(--heat);font-weight:600}
+.el{fill:var(--surface);stroke:var(--accent);stroke-width:1.6;stroke-linejoin:round;transition:fill .15s}
+.el.bad{fill:var(--heat-soft);stroke:var(--heat)}
+.nd{fill:var(--accent)}
+#node{cursor:grab;touch-action:none}
+#node:active{cursor:grabbing}
+#node:focus{outline:none}
+#node .halo{fill:var(--heat);opacity:.2}
+#node:hover .halo,#node:focus-visible .halo{opacity:.42}
+#node .core{fill:var(--heat);stroke:var(--surface);stroke-width:2}
+.subhead{font-family:var(--serif);font-size:1.3rem;margin:2.5rem 0 .75rem}
+.list{margin:0;padding-left:1.25rem}
+.list li{padding:.4rem 0 .4rem .2rem}
+.list li::marker{color:var(--mesh)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:1.3rem 1.4rem}
+.card p{margin:0 0 .6rem}
+.card p:last-child{margin:0}
+footer{margin-top:4.5rem;padding-top:1.4rem;padding-bottom:2.5rem;border-top:1px solid var(--rule);color:var(--muted);font-size:.96rem}
+footer p{margin:0 0 .25rem}
+
+@media (max-width:46rem){
+  h1{font-size:2.15rem} h2{margin-top:3rem}
+  .wrap{padding:0 1.15rem}
+  .intro{grid-template-columns:1fr;gap:1.75rem;padding-top:2rem}
+  .portrait{max-width:11rem}
+  .contact{padding:0;display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;margin-top:1.25rem}
+  .paper,.cards{grid-template-columns:1fr}
+  .fig{max-width:24rem}
+  .dated li{grid-template-columns:5.2rem 1fr;gap:.9rem}
+  .dated.wide li{grid-template-columns:1fr;gap:.1rem}
+  .dated .roles li{flex-direction:column;gap:0;padding:.2rem 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.el{transition:none}}
+@media print{.topbar{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <nav aria-label="Sections">
+      <a href="#about">Home</a>
+      <a href="#news">News</a>
+      <a href="#publications">Publications</a>
+      <a href="#software">Software</a>
+      <a href="#experience">Experience</a>
+      <a href="#awards">Awards</a>
+      <a href="#service">Service</a>
+    </nav>
+    <button class="theme" type="button" aria-label="Switch to dark mode">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13.5A8.5 8.5 0 1 1 10.5 3.5a7 7 0 0 0 10 10z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <!-- ===== INTRO ===== -->
+  <section class="intro" id="about">
+    <div>
+      <!-- Photo: add a square image at assets/profile.jpg. Until then the initials below are shown. -->
+      <div class="portrait" id="portrait">
+        <img src="profile.jpg" width="640" height="640" alt="Portrait of Bhagyashree Prabhune">
+      </div>
+      <ul class="contact">
+        <li><a href="mailto:bcprabhune@gmail.com"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>Email</a></li>
+        <li><a href="https://scholar.google.com/citations?user=9Hyg8o0AAAAJ&amp;hl=en"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9.5L12 4l10 5.500-10 5.500zM6 12v5c3.500 2.700 8.500 2.700 12 0v-5M22 9.500V15"/></svg>Google Scholar</a></li>
+        <li><a href="https://orcid.org/0000-0002-6314-7718"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><path d="M8 10v7M8 7v.01M12 7.500v9.500h1.800a4.750 4.750 0 0 0 0-9.500z"/></svg>ORCID</a></li>
+        <li><a href="https://www.linkedin.com/in/bprabhune/"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.500"/><path d="M7.500 10.500V17M7.500 7v.01M11.500 17v-6.500M11.500 13.500c0-4 5-4 5 0V17"/></svg>LinkedIn</a></li>
+        <li><a href="https://github.com/BhagyashreePrabhune"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 7L3.500 12l5 5M15.500 7l5 5-5 5"/></svg>GitHub</a></li>
+        <li><a href="https://www.ornl.gov/staff-profile/bhagyashree-prabhune"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13M2 21h20M9.500 21v-5h5v5M8.500 11h.01M12 11h.01M15.500 11h.01"/></svg>ORNL profile</a></li>
+      </ul>
+    </div>
+    <div class="intro-text">
+      <h1>Bhagyashree Prabhune</h1>
+      <p class="role">Computational Scientist, Large-Scale Simulations and Machine Learning<br>Oak Ridge National Laboratory</p>
+      <p>I work in the <a href="https://www.ornl.gov/group/multiscale-materials">Multiscale Materials group</a> at Oak Ridge National Laboratory, where I use physics-based simulation and machine learning to understand and improve advanced manufacturing processes.</p>
+      <p>I received my PhD in Mechanical Engineering from the University of Wisconsin&ndash;Madison, advised by Prof. Krishnan Suresh. There I developed the <strong>Tangled Finite Element Method</strong>, which gives accurate results on distorted meshes that standard finite element analysis cannot handle.</p>
+      <dl class="areas">
+        <dt>Computational mechanics</dt>
+        <dd>Finite element methods, large-scale matrix-free solvers, and topology optimization.</dd>
+        <dt>Manufacturing process simulation</dt>
+        <dd>Metal and polymer composite additive manufacturing, and injection molding.</dd>
+        <dt>Scientific machine learning</dt>
+        <dd>Combining physics-based models with data to predict how processes behave.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ===== NEWS ===== -->
+  <section id="news">
+    <h2>News</h2>
+    <ul class="dated">
+      <li><time datetime="2026-11">Nov 2026</time><span>Our review of <a href="https://doi.org/10.1016/j.compositesb.2026.114299">AI-enabled large-format additive manufacturing of thermoplastics</a> is out in <em>Composites Part B: Engineering</em>.</span></li>
+      <li><time datetime="2026-08">Aug 2026</time><span>Invited talk on injection molding simulation at Moldex3D Innovation Day, University of Tennessee, Knoxville.</span></li>
+      <li><time datetime="2026-07">Jul 2026</time><span>Started as a Computational Scientist at Oak Ridge National Laboratory.</span></li>
+      <li><time datetime="2026-07">Jul 2026</time><span>Presented at SimCamp, a three-day workshop on open-source simulation software for additive manufacturing.</span></li>
+      <li><time datetime="2025-11">Nov 2025</time><span>Our paper on <a href="https://doi.org/10.1016/j.jmapro.2025.09.082">laser directed energy deposition of refractory alloy C103</a> is published in the <em>Journal of Manufacturing Processes</em>.</span></li>
+      <li><time datetime="2025">2025</time><span>Received the <strong>K. J. Bathe Award</strong> for the best paper in <em>Computers and Structures</em> by a researcher under 40.</span></li>
+      <li><time datetime="2024-05">May 2024</time><span>UW&ndash;Madison Engineering featured our work: <a href="https://engineering.wisc.edu/news/a-game-changing-solution-to-a-knotty-problem-in-computational-engineering/">A game-changing solution to a knotty problem in computational engineering</a>.</span></li>
+      <li><time datetime="2024-04">Apr 2024</time><span>Selected as a <strong>Rising Star</strong> in Computational and Data Sciences.</span></li>
+    </ul>
+  </section>
+
+  <!-- ===== PUBLICATIONS ===== -->
+  <section id="publications">
+    <h2>Selected Publications</h2>
+    <p class="lead">See <a href="https://scholar.google.com/citations?user=9Hyg8o0AAAAJ&amp;hl=en">Google Scholar</a> for citations. * marks equal contribution.</p>
+
+    <article class="paper">
+      <figure class="fig">
+        <svg id="mesh" viewBox="0 0 300 220" role="group" aria-label="Interactive finite element mesh with four quadrilateral elements">
+          <g id="els"></g><g id="nds"></g>
+          <g id="node" tabindex="0" role="button" aria-label="Center mesh node. Use the arrow keys to move it." aria-describedby="mesh-state"><circle class="halo" r="17"/><circle class="core" r="7.500"/></g>
+        </svg>
+        <figcaption>Drag the orange node. An element turns orange when it is tangled. <output id="mesh-state"></output></figcaption>
+      </figure>
+      <div>
+        <h3><a href="https://doi.org/10.1016/j.compstruc.2023.107256">Free and forced vibration analysis over meshes with tangled (non-convex) elements</a></h3>
+        <p class="authors"><b>B. Prabhune</b>, K. Suresh</p>
+        <p><span class="venue">Computers and Structures, 2024</span> <span class="badge">K. J. Bathe Award</span></p>
+        <p>One badly shaped element can spoil an entire simulation, and engineers usually rebuild the mesh. This work extends the Tangled Finite Element Method to structural vibration, so tangled meshes can be analyzed directly.</p>
+      </div>
+    </article>
+
+    <article class="paper">
+      <figure class="fig">
+        <svg viewBox="0 0 300 220" role="img" aria-label="Schematic of a laser and powder nozzle depositing metal layers, with a melt pool under the beam">
+          <defs><radialGradient id="pool" cx=".5" cy=".1" r=".95"><stop offset="0" stop-color="var(--glow)"/><stop offset=".55" stop-color="var(--heat-mid)"/><stop offset="1" stop-color="var(--heat)"/></radialGradient></defs>
+          <rect x="24" y="168" width="252" height="32" rx="2" fill="var(--mesh)"/>
+          <g fill="var(--surface)" stroke="var(--accent)" stroke-width="1.500">
+            <rect x="52" y="146" width="196" height="22" rx="9"/><rect x="52" y="124" width="196" height="22" rx="9"/>
+            <path d="M61 102H172V124H61a11 11 0 0 1 0-22z"/>
+          </g>
+          <path d="M126 102C130 141 168 143 180 124C186 114 180 102 168 101C152 99 138 99 126 102Z" fill="url(#pool)"/>
+          <path d="M145 20h22l-7 80h-8z" fill="var(--glow)" opacity=".75"/>
+          <g fill="var(--accent)"><path d="M104 14h28l10 42-9 4z"/><path d="M208 14h-28l-10 42 9 4z"/></g>
+          <g fill="var(--accent)"><circle cx="141" cy="68" r="2"/><circle cx="145" cy="78" r="2"/><circle cx="148" cy="89" r="2"/><circle cx="139" cy="80" r="1.600"/><circle cx="171" cy="68" r="2"/><circle cx="167" cy="78" r="2"/><circle cx="164" cy="89" r="2"/><circle cx="173" cy="80" r="1.600"/></g>
+          <path d="M196 88h38m-8-6 8 6-8 6" fill="none" stroke="var(--heat)" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </figure>
+      <div>
+        <h3><a href="https://doi.org/10.1016/j.jmapro.2025.09.082">Multi-physics melt pool modeling and process optimization for laser direct energy deposition of Nb-based refractory C103: Defect formation, geometric precision, and process mapping</a></h3>
+        <p class="authors"><b>B. Prabhune</b>, N. Panicker, B. Jordan, B. Lim, K. Snyder, M. Delchini, N. See, S. Nag, Y. Plotnikov, Y. Lee</p>
+        <p class="venue">Journal of Manufacturing Processes, 2025</p>
+        <p>C103 is a niobium alloy that is hard to make with traditional methods. We combined experiments with fluid dynamics simulations of the melt pool to map how process settings affect defects and geometry.</p>
+      </div>
+    </article>
+
+    <article class="paper">
+      <figure class="fig">
+        <svg viewBox="0 0 300 220" role="img" aria-label="Schematic of a large-format extruder printing wide polymer beads while a camera observes the part">
+          <rect x="20" y="188" width="260" height="10" rx="2" fill="var(--mesh)"/>
+          <g fill="var(--surface)" stroke="var(--accent)" stroke-width="1.500">
+            <rect x="46" y="164" width="196" height="24" rx="12"/><rect x="46" y="140" width="196" height="24" rx="12"/><rect x="46" y="116" width="196" height="24" rx="12"/>
+          </g>
+          <path d="M58 92H160V116H58a12 12 0 0 1 0-24z" fill="var(--heat-soft)" stroke="var(--heat)" stroke-width="1.500"/>
+          <path d="M136 18h48v36l-14 22v16h-20V76l-14-22z" fill="var(--accent)"/>
+          <g stroke="var(--mesh-fill)" stroke-width="2.200" stroke-linecap="round"><path d="M144 28l32 8M144 40l32 8"/></g>
+          <g><rect x="232" y="40" width="40" height="26" rx="5" fill="var(--accent)"/><path d="M232 46l-11-5v24l11-5z" fill="var(--accent)"/><circle cx="260" cy="48" r="3" fill="var(--glow)"/></g>
+          <path d="M219 56L172 96M219 62l-32 46" stroke="var(--heat)" stroke-width="1.600" stroke-dasharray="4 5" fill="none" stroke-linecap="round"/>
+        </svg>
+      </figure>
+      <div>
+        <h3><a href="https://doi.org/10.1016/j.compositesb.2026.114299">AI-enabled large-format additive manufacturing of thermoplastics: Recent advances and future directions</a></h3>
+        <p class="authors">H. Xie*, <b>B. Prabhune*</b>, L. Slattery*, T. Belmont, S. Kim, F. Ju</p>
+        <p class="venue">Composites Part B: Engineering, 2027</p>
+        <p>A review of how artificial intelligence is being used to print large thermoplastic parts, with recent advances, open challenges, and directions for future research.</p>
+      </div>
+    </article>
+
+    <article class="paper">
+      <figure class="fig">
+        <svg viewBox="0 0 300 220" role="img" aria-label="Schematic of a layered metal wall that has curled away from its intended outline" id="warp"></svg>
+      </figure>
+      <div>
+        <h3><a href="https://doi.org/10.1016/j.cad.2020.102829">A fast matrix-free elasto-plastic solver for predicting residual stresses in additive manufacturing</a></h3>
+        <p class="authors"><b>B. Prabhune</b>, K. Suresh</p>
+        <p class="venue">Computer-Aided Design, 2020</p>
+        <p>Metal parts can warp as they are printed and cooled. This solver predicts the stresses responsible without assembling the large global matrices that make such simulations slow and memory-hungry.</p>
+      </div>
+    </article>
+
+    <article class="paper">
+      <figure class="fig">
+        <svg viewBox="0 0 300 220" role="img" aria-label="Schematic of a beam filled with small cells whose openings change size across the part" id="cells"></svg>
+      </figure>
+      <div>
+        <h3><a href="https://doi.org/10.1016/j.cma.2021.113670">Spectral decomposition for graded multi-scale topology optimization</a></h3>
+        <p class="authors">T. Kumar, S. Sridhara*, <b>B. Prabhune*</b>, K. Suresh</p>
+        <p class="venue">Computer Methods in Applied Mechanics and Engineering, 2021</p>
+        <p>Multi-scale design optimizes a part and its internal microstructure together. This paper uses spectral decomposition for structures whose microstructure varies gradually across the part.</p>
+      </div>
+    </article>
+
+    <h3 class="subhead">More journal articles</h3>
+    <ul class="list">
+      <li><a href="https://doi.org/10.1016/j.coco.2025.102496">Development of fiber orientation in injection molding: Comparison of glass fiber, carbon fiber and their hybrid composites</a>. S. Saha, <b>B. Prabhune</b>, M. Limaye, B. Rodriguez, A. Hassen, S. Kim, N. Garg, N. Tsiamis, Y. Meraki, U. Vaidya, M.-H. Wakim, S. Ouendag, O. Sjogren, V. Kumar. <span class="venue">Composites Communications, 2025</span></li>
+      <li><a href="https://doi.org/10.1016/j.matdes.2024.113434">Integrated top-down process and voxel-based microstructure modeling for Ti-6Al-4V in laser wire direct energy deposition process</a>. Y. Lee, P. Nandwana, B. Gibson, P. Mhatre, J. Ortega Rojas, <b>B. Prabhune</b>, A. Thornton, J. Vaughan, S. Simunovic. <span class="venue">Materials &amp; Design, 2024</span></li>
+      <li><a href="https://doi.org/10.1007/s00366-023-01913-9">On why mesh untangling may not be required</a>. <b>B. Prabhune</b>, K. Suresh. <span class="venue">Engineering with Computers, 2024</span></li>
+      <li><a href="https://doi.org/10.1007/s00466-023-02361-4">An isoparametric tangled finite element method for handling higher-order elements with negative Jacobian</a>. <b>B. Prabhune</b>, K. Suresh. <span class="venue">Computational Mechanics, 2024</span></li>
+      <li><a href="https://doi.org/10.1016/j.cma.2023.115897">A computationally efficient isoparametric tangled finite element method for handling inverted quadrilateral and hexahedral elements</a>. <b>B. Prabhune</b>, K. Suresh. <span class="venue">Computer Methods in Applied Mechanics and Engineering, 2023</span></li>
+      <li><a href="https://doi.org/10.1002/nme.6907">Tangled finite element method for handling concave elements in quadrilateral meshes</a>. <b>B. Prabhune</b>, S. Sridhara, K. Suresh. <span class="venue">International Journal for Numerical Methods in Engineering, 2022</span></li>
+      <li><a href="https://doi.org/10.1007/s11340-018-0411-6">Evaluation of conformal and non-conformal contact parameters using digital photoelasticity</a>. M. P. Hariprasad, K. Ramesh, <b>B. Prabhune</b>. <span class="venue">Experimental Mechanics, 2018</span></li>
+    </ul>
+
+    <h3 class="subhead">Conference papers</h3>
+    <ul class="list">
+      <li>Rapid deformation prediction in polymer extrusion-based large-scale additive manufacturing using integrated physics-based and data-driven modeling. E. Jo, M. Limaye, <b>B. Prabhune</b>, K. Chawla, A. Roschli, S. Ozcan, U. Vaidya, S. Kim. <span class="venue">NAMRC 54, Manufacturing Letters, 2026</span></li>
+      <li>Developing material data cards to accelerate digital manufacturing of polymer composites. M. Limaye, S. Elyas, A. Hassen, X. Zhang, <b>B. Prabhune</b>, S. Kim, S. Sharma. <span class="venue">SAMPE, 2026</span></li>
+      <li>Toolpath optimization of polymer composite additive manufacturing printed mold to improve performance for compression molding applications. M. Limaye, <b>B. Prabhune</b>, E. Jo, N. Bazid, S. Ozcan, U. Vaidya, A. Hassen, S. Kim. <span class="venue">ICCM 24, 2025</span></li>
+      <li>End-to-end simulation framework for injection molding process optimization. G. Garg, <b>B. Prabhune</b>, S. Elyas, E. Jo, D. Pokkalla, R. Ogle, U. Vaidya, A. Hassen, S. Kim. <span class="venue">SAMPE, 2024</span></li>
+    </ul>
+  </section>
+
+  <!-- ===== SOFTWARE & PATENT ===== -->
+  <section id="software">
+    <h2>Software and Patent</h2>
+    <div class="cards">
+      <div class="card">
+        <h3><a href="https://github.com/ORNL/pyJMAK">PyJMAK</a></h3>
+        <p>An open-source Python toolkit for modeling solid-state phase transformations in metals during heating and cooling. It includes a Python API and a command-line tool.</p>
+        <p class="authors"><b>B. Prabhune</b>, S. Simunovic, Y. Lee</p>
+      </div>
+      <div class="card">
+        <h3><a href="https://patents.google.com/patent/US20240193324A1/en">Finite element analysis with concave elements</a></h3>
+        <p>Published U.S. patent application covering the Tangled Finite Element Method, US 2024/0193324 A1.</p>
+        <p class="authors">K. Suresh, <b>B. Prabhune</b>, S. Sridhara</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXPERIENCE ===== -->
+  <section id="experience">
+    <h2>Experience</h2>
+    <ul class="dated wide">
+      <li><span class="when">Oct 2023 &ndash; Present</span><div><strong>Oak Ridge National Laboratory</strong>, Oak Ridge, TN
+        <ul class="roles">
+          <li><span>Computational Scientist</span><span class="when">Jul 2026 &ndash; Present</span></li>
+          <li><span>Postdoctoral Research Associate</span><span class="when">Oct 2023 &ndash; Jun 2026</span></li>
+        </ul>
+        <span class="sub">Simulation and machine learning for metal additive manufacturing and polymer composite processing.</span></div></li>
+      <li><span class="when">Sep 2018 &ndash; Aug 2023</span><div><strong>University of Wisconsin&ndash;Madison</strong>, Graduate Research Assistant<span class="sub">Tangled Finite Element Method and fast solvers for residual stress prediction.</span></div></li>
+      <li><span class="when">Jul &ndash; Dec 2016</span><div><strong>Indian Institute of Technology Madras</strong>, Project Associate<span class="sub">Contact stress analysis with digital photoelasticity, with Prof. K. Ramesh.</span></div></li>
+      <li><span class="when">May &ndash; Jul 2015</span><div><strong>University of Wisconsin&ndash;Madison</strong>, Research Intern<span class="sub">Topology optimization of 3D compliant mechanisms.</span></div></li>
+    </ul>
+
+    <h2 id="education">Education</h2>
+    <ul class="dated wide">
+      <li><span class="when">2018 &ndash; 2023</span><div><strong>University of Wisconsin&ndash;Madison</strong><span class="sub">PhD, Mechanical Engineering, with a minor in Mathematics</span><span class="sub">Thesis: Tangled Finite Element Methods for Handling Negative Jacobian Elements</span></div></li>
+      <li><span class="when">2018 &ndash; 2019</span><div><strong>University of Wisconsin&ndash;Madison</strong><span class="sub">MS, Mechanical Engineering</span></div></li>
+      <li><span class="when">2012 &ndash; 2016</span><div><strong>College of Engineering Pune, India</strong><span class="sub">BTech, Mechanical Engineering</span></div></li>
+    </ul>
+  </section>
+
+  <!-- ===== AWARDS ===== -->
+  <section id="awards">
+    <h2>Honors and Awards</h2>
+    <ul class="dated">
+      <li><time>2025</time><span><strong>K. J. Bathe Award</strong>, best paper in <em>Computers and Structures</em> by a researcher under 40, for 2023 and 2024</span></li>
+      <li><time>2025</time><span>Finalist, ORNL &ldquo;Your Science in a Nutshell&rdquo; lightning talk competition</span></li>
+      <li><time>2024</time><span><strong>Rising Star</strong> in Computational and Data Sciences</span></li>
+      <li><time>2023</time><span>Travel Award, 17th U.S. National Congress on Computational Mechanics</span></li>
+      <li><time>2021</time><span>Early Career Attendee Fellowship, International Congress of Theoretical and Applied Mechanics</span></li>
+      <li><time>2021</time><span>Selected for the Argonne Training Program on Extreme-Scale Computing</span></li>
+      <li><time>2020</time><span><strong>Best Poster Award</strong>, UW Computing in Engineering Forum</span></li>
+      <li><time>2017</time><span>Gandhian Young Technological Innovation Award, for the Swayam student satellite</span></li>
+      <li><time>2016</time><span><strong>Best Outgoing Student Award</strong>, College of Engineering Pune</span></li>
+      <li><time>2015</time><span><strong>S. N. Bose Scholarship</strong>, one of 55 awardees across India</span></li>
+    </ul>
+  </section>
+
+  <!-- ===== SERVICE ===== -->
+  <section id="service">
+    <h2>Service and Outreach</h2>
+    <ul class="list">
+      <li><strong>Co-Chair, Graduate Women in Mechanical Engineering</strong>, UW&ndash;Madison, 2022&ndash;2023. Launched a mentoring program for incoming women graduate students.</li>
+      <li><strong>Mentor</strong> to undergraduate and graduate students through women-in-STEM programs at UW&ndash;Madison.</li>
+      <li><strong>Member</strong>, Women in 3D Printing, East Tennessee Chapter.</li>
+      <li><strong>Journal reviewer</strong> for <em>International Journal for Numerical Methods in Engineering</em>, <em>Engineering with Computers</em>, <em>npj Advanced Manufacturing</em>, <em>Machine Learning</em>, <em>Journal of Engineering Mathematics</em>, and <em>Journal of Computing and Information Science in Engineering</em>.</li>
+      <li><strong>Conference reviewer</strong> for ASME IDETC/CIE and ASME IMECE.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>&copy; 2026 Bhagyashree Prabhune. Figures are illustrative sketches, not results from the papers.</p>
+  <p>This is a personal website. Views are my own.</p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var root=document.documentElement, $=function(s){return document.querySelector(s)};
+  var NS="http://www.w3.org/2000/svg";
+  function add(parent,tag,attrs){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e}
+
+  /* light / dark */
+  var btn=$(".theme");
+  function label(){btn.setAttribute("aria-label",root.dataset.theme==="dark"?"Switch to light mode":"Switch to dark mode")}
+  label();
+  btn.addEventListener("click",function(){
+    var dark=root.dataset.theme!=="dark";
+    if(dark)root.dataset.theme="dark";else delete root.dataset.theme;
+    try{localStorage.setItem("theme",dark?"dark":"light")}catch(e){}
+    label();
+  });
+
+  /* initials until assets/profile.jpg exists */
+  var img=$("#portrait img");
+  function initials(){
+    $("#portrait").innerHTML='<svg viewBox="0 0 200 200" role="img" aria-label="Bhagyashree Prabhune"><rect width="200" height="200" fill="#0e5266"/><g fill="none" stroke="#fff" stroke-opacity=".17" stroke-width="1.500"><path d="M0 40L60 22 120 44 200 24M0 100L46 88 128 104 200 92M0 160L66 148 116 166 200 150M40 0L60 22 46 88 66 148 52 200M130 0L120 44 128 104 116 166 134 200"/></g><text x="100" y="122" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-size="66" font-weight="600" fill="#fff">BP</text></svg>';
+  }
+  if(img.complete&&!img.naturalWidth)initials();else img.addEventListener("error",initials);
+
+  /* current section in the top bar */
+  var links=[].slice.call(document.querySelectorAll("nav a"));
+  var secs=links.map(function(a){return $(a.getAttribute("href"))});
+  function mark(){
+    var i=0;secs.forEach(function(s,n){if(s.getBoundingClientRect().top<140)i=n});
+    if(innerHeight+scrollY>=document.body.scrollHeight-4)i=secs.length-1;
+    links.forEach(function(a,n){if(n===i)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
+  }
+  addEventListener("scroll",mark,{passive:true});addEventListener("resize",mark);mark();
+
+  /* tangled mesh: an element is tangled when the Jacobian is negative at any corner */
+  var P=[[26,24],[152,16],[274,26],[18,112],[78,54],[282,108],[28,196],[148,204],[272,194]];
+  var Q=[[0,1,4,3],[1,2,5,4],[3,4,7,6],[4,5,8,7]];
+  var svg=$("#mesh"),node=$("#node"),out=$("#mesh-state");
+  var els=Q.map(function(){return add($("#els"),"polygon",{"class":"el"})});
+  P.forEach(function(p,i){if(i!==4)add($("#nds"),"circle",{"class":"nd",cx:p[0],cy:p[1],r:4})});
+  function tangled(q){
+    return q.some(function(v,k){
+      var o=P[v],a=P[q[(k+1)%4]],b=P[q[(k+3)%4]];
+      return (a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0])<=0;
+    });
+  }
+  function draw(){
+    var n=0;
+    Q.forEach(function(q,i){var t=tangled(q);if(t)n++;els[i].setAttribute("points",q.map(function(v){return P[v].join()}).join(" "));els[i].setAttribute("class",t?"el bad":"el")});
+    node.setAttribute("transform","translate("+P[4]+")");
+    out.textContent=n?n+" of 4 tangled.":"None tangled.";
+  }
+  function move(x,y){P[4]=[Math.max(42,Math.min(258,x)),Math.max(40,Math.min(180,y))];draw()}
+  var drag=false;
+  function at(e){var p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;p=p.matrixTransform(svg.getScreenCTM().inverse());move(p.x,p.y)}
+  node.addEventListener("pointerdown",function(e){drag=true;node.setPointerCapture(e.pointerId);e.preventDefault();node.focus({preventScroll:true})});
+  node.addEventListener("pointermove",function(e){if(drag)at(e)});
+  ["pointerup","pointercancel"].forEach(function(t){node.addEventListener(t,function(){drag=false})});
+  node.addEventListener("keydown",function(e){
+    var d={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,-8],ArrowDown:[0,8]}[e.key];
+    if(d){e.preventDefault();move(P[4][0]+d[0],P[4][1]+d[1])}
+  });
+  draw();
+
+  /* sketch: layered part curling away from its intended outline */
+  (function(){
+    var s=$("#warp"),n=7,x0=50,w=200,h=15,base=182;
+    add(s,"rect",{x:24,y:base,width:252,height:16,rx:2,fill:"var(--mesh)"});
+    function bend(x,l){var u=(x-150)/100;return 30*u*u*Math.pow(l/n,1.6)}
+    for(var l=0;l<n;l++){
+      var top=[],bot=[];
+      for(var i=0;i<=24;i++){var x=x0+w*i/24;
+        bot.push([x,base-l*h-bend(x,l)]);top.unshift([x,base-(l+1)*h-bend(x,l+1)])}
+      var pct=Math.round(12+80*l/(n-1));
+      add(s,"polygon",{points:bot.concat(top).map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" "),style:"fill:color-mix(in srgb,var(--heat-mid) "+pct+"%,var(--surface));stroke:var(--accent);stroke-width:1.2;stroke-linejoin:round"});
+    }
+    add(s,"rect",{x:x0,y:base-n*h,width:w,height:n*h,fill:"none",stroke:"var(--text)","stroke-width":1.6,"stroke-dasharray":"5 5"});
+  })();
+
+  /* sketch: graded cells */
+  (function(){
+    var s=$("#cells"),nx=12,ny=7,c=20,x0=30,y0=40;
+    add(s,"rect",{x:x0-4,y:y0-4,width:nx*c+8,height:ny*c+8,rx:3,fill:"var(--accent)"});
+    for(var i=0;i<nx;i++)for(var j=0;j<ny;j++){
+      var u=i/(nx-1),v=Math.abs(j-(ny-1)/2)/((ny-1)/2);
+      var need=v*(1-u)*.85+(1-v)*u*.35+.12, g=c*(.88-.62*Math.min(1,need));
+      add(s,"rect",{x:(x0+i*c+(c-g)/2).toFixed(1),y:(y0+j*c+(c-g)/2).toFixed(1),width:g.toFixed(1),height:g.toFixed(1),rx:(g*.28).toFixed(1),fill:"var(--mesh-fill)"});
+    }
+    add(s,"path",{d:"M14 26V194",stroke:"var(--text)","stroke-width":4,"stroke-linecap":"round"});
+    add(s,"path",{d:"M284 112v44m-7-9 7 9 7-9",fill:"none",stroke:"var(--heat)","stroke-width":2.6,"stroke-linecap":"round","stroke-linejoin":"round"});
+  })();
+})();
+</script>
+</body>
 </html>
